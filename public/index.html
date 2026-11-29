@@ -202,7 +202,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
 .spk-dots{display:flex;gap:8px}
 .spk-dots button{width:10px;height:10px;padding:0;border-radius:50%;border:1.5px solid var(--head);background:transparent;cursor:pointer}
 .spk-dots button[aria-selected="true"]{background:var(--head);width:26px;border-radius:6px}
-.spk-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
+.spk-track{display:flex;align-items:flex-start;transition:height .35s ease;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
 .spk-track::-webkit-scrollbar{display:none}
 .spk-track:focus-visible{outline:2px solid var(--head);outline-offset:6px}
 .spk-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start}
@@ -420,17 +420,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
       arrows=document.querySelectorAll('.spk-arrow'), label=document.getElementById('spk-now'),
       hint=document.querySelector('.spk-hint'), cur=0;
   function go(i){ i=Math.max(0,Math.min(slides.length-1,i)); t.scrollTo({left:slides[i].offsetLeft-t.offsetLeft,behavior:'smooth'}); }
+  function fit(){ t.style.height=slides[cur].offsetHeight+'px'; }
   function update(){
     var i=0,best=1e9; slides.forEach(function(sl,k){var d=Math.abs(sl.offsetLeft-t.offsetLeft-t.scrollLeft); if(d<best){best=d;i=k}});
     if(i===cur && dots[i].getAttribute('aria-selected')==='true') return; cur=i;
     dots.forEach(function(d,k){d.setAttribute('aria-selected',k===i?'true':'false')});
     arrows[0].disabled=i===0; arrows[1].disabled=i===slides.length-1;
     label.textContent=slides[i].getAttribute('data-label');
+    fit();
     if(hint) hint.style.visibility=i===slides.length-1?'hidden':'visible';
   }
   arrows.forEach(function(a){a.addEventListener('click',function(){go(cur+Number(a.getAttribute('data-dir')))})});
   dots.forEach(function(d,k){d.addEventListener('click',function(){go(k)})});
   t.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)} if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)} });
+  fit(); window.addEventListener('resize',fit); window.addEventListener('load',fit);
   t.addEventListener('scroll',function(){window.requestAnimationFrame(update)},{passive:true});
 })();
 </script>
