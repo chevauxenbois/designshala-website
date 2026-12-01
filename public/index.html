@@ -129,7 +129,11 @@ section.s{padding-block:72px;border-top:1px solid var(--line)}
 .reg .wrap{padding-block:72px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
 .reg h2{color:inherit;font-size:clamp(32px,4.4vw,48px)}
 .reg p{opacity:.8;margin-top:8px}
-.rzp{margin:0;min-height:44px}
+.reg .wrap{flex-direction:column;justify-content:center;text-align:center;padding-block:96px;gap:36px}
+.reg-big{font-size:clamp(22px,2.6vw,30px);padding:26px 52px;box-shadow:0 0 0 8px rgba(212,239,69,.18),0 14px 34px rgba(0,0,0,.28);transition:transform .15s}
+.reg-big:hover{transform:translateY(-2px)}
+@media(max-width:600px){.reg-big{width:100%;padding:22px 24px}}
+.rzp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;margin:0}
 
 footer{padding-block:32px;font-size:14px;color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
@@ -388,7 +392,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
 <section class="reg" id="register">
   <div class="wrap">
     <div><h2>Save your place</h2><p>Sat 5 Dec, 11 AM IST, with Ar. Manuraj C. R. on Google Meet.</p></div>
-    <form class="rzp"><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_U6e5Xk809pJex5" async></script></form>
+    <a class="btn form-link reg-big" href="#register">Register now <span aria-hidden="true">→</span></a>
+    <form class="rzp" aria-hidden="true"><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_U6e5Xk809pJex5" async></script></form>
   </div>
 </section>
 
