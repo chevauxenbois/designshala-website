@@ -133,7 +133,6 @@ section.s{padding-block:72px;border-top:1px solid var(--line)}
 .reg-big{font-size:clamp(22px,2.6vw,30px);padding:26px 52px;box-shadow:0 0 0 8px rgba(212,239,69,.18),0 14px 34px rgba(0,0,0,.28);transition:transform .15s}
 .reg-big:hover{transform:translateY(-2px)}
 @media(max-width:600px){.reg-big{width:100%;padding:22px 24px}}
-.rzp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;margin:0}
 
 footer{padding-block:32px;font-size:14px;color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
@@ -231,7 +230,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
       <a href="#learn">Learn</a>
       <a href="#info">Info</a>
       <a href="#faq">FAQ</a>
-      <a class="btn form-link" href="#register">Register</a>
+      <a class="btn form-link" href="https://forms.gle/PHD957XSgLuHT1jaA" target="_blank" rel="noopener">Register</a>
       <a class="btn" href="/get-a-job/">Get a Job</a>
     </nav>
   </div>
@@ -245,7 +244,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
     <h1 aria-label="Career in Design, Winter Edition"><span>Career</span><span>in Design</span><span>Winter Edition</span></h1>
     <p class="dt d-date">Sat, 5 Dec<br>2026</p>
     <p class="dt d-where"><em>Online</em>, on Google Meet<br>11 AM IST<br>60 minutes</p>
-    <p class="dt d-fee"><a class="btn form-link" href="#register" style="text-transform:none;letter-spacing:0">Register</a></p>
+    <p class="dt d-fee"><a class="btn form-link" href="https://forms.gle/PHD957XSgLuHT1jaA" target="_blank" rel="noopener" style="text-transform:none;letter-spacing:0">Register</a></p>
     <span class="crop b" aria-hidden="true"></span>
   </div>
 </section>
@@ -290,7 +289,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
               <div class="spk-tag">Founder <span aria-hidden="true">★</span> i2a Architects Studio</div>
               <p class="spk-bio">Founder architect of i2a Architects Studio, where the motto is <b>inspire to aspire</b>. Every year he mentors a new group of interns, and when he hires, marks come second: <b>he looks at the person</b> and their commitment to the profession.</p>
               <blockquote class="spk-quote">“We strongly believe in nurturing young talent and creating opportunities for learning and growth.”<cite>Ar. Manuraj C. R.</cite></blockquote>
-              <a class="btn form-link" href="#register" style="margin-top:28px">Register</a>
+              <a class="btn form-link" href="https://forms.gle/PHD957XSgLuHT1jaA" target="_blank" rel="noopener" style="margin-top:28px">Register</a>
             </div>
             <div class="spk-pic">
               <img src="/speakers/manuraj-c-r.webp" width="600" height="683" alt="Manuraj C. R., founder architect of i2a Architects Studio" loading="lazy">
@@ -369,7 +368,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
     <div class="wrap">
       <div class="sh"><div class="label">How to join</div><h2>Three steps</h2></div>
       <div class="info">
-        <div><span class="label">01 · Now</span><b><a class="form-link" href="#register" style="color:inherit">Register</a></b><p>Pay online to confirm your seat.</p></div>
+        <div><span class="label">01 · Now</span><b><a class="form-link" href="https://forms.gle/PHD957XSgLuHT1jaA" target="_blank" rel="noopener" style="color:inherit">Register</a></b><p>Fill in the short form.</p></div>
         <div><span class="label">02 · 2 days before</span><b>Get the Meet link</b><p>By email and WhatsApp.</p></div>
         <div><span class="label">03 · 1 hour before</span><b>WhatsApp reminder</b><p>So you join on time.</p></div>
       </div>
@@ -392,8 +391,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
 <section class="reg" id="register">
   <div class="wrap">
     <div><h2>Save your place</h2><p>Sat 5 Dec, 11 AM IST, with Ar. Manuraj C. R. on Google Meet.</p></div>
-    <a class="btn form-link reg-big" href="#register">Register now <span aria-hidden="true">→</span></a>
-    <form class="rzp" aria-hidden="true"><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_U6e5Xk809pJex5" async></script></form>
+    <a class="btn form-link reg-big" href="https://forms.gle/PHD957XSgLuHT1jaA" target="_blank" rel="noopener">Register now <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
@@ -443,11 +441,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 
   fit(); window.addEventListener('resize',fit); window.addEventListener('load',fit);
   t.addEventListener('scroll',function(){window.requestAnimationFrame(update)},{passive:true});
 })();
-</script>
-<script>
-// Register buttons open the Razorpay checkout by clicking the embedded payment button; if it hasn't loaded yet they just scroll to it.
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href="#register"]');if(!a)return;
-  var b=document.querySelector('.rzp a.PaymentButton,.rzp .razorpay-payment-button a,.rzp button');if(b){e.preventDefault();b.click();}});
 </script>
 </body>
 </html>
